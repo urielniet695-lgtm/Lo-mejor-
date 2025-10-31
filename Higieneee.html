@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vive Limpio, Vive Sano</title>
+  <style>
+    /* ---------------------------------- */
+    /* ESTILOS GENERALES Y TIPOGRAFÍA */
+    /* ---------------------------------- */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif; 
+      background-color: #f4fdfb;
+      color: #333;
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2d9cdb, #1e88c5); 
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    nav {
+      background-color: #1e88c5;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap; 
+      gap: 15px;
+      padding: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #2d9cdb;
+      text-decoration: none;
+    }
+
+    section {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #1e88c5;
+      border-bottom: 3px solid #2d9cdb;
+      padding-bottom: 8px;
+      margin-bottom: 25px;
+    }
+
+    h3 {
+      color: #27ae60;
+      margin-top: 30px;
+      border-left: 4px solid #27ae60;
+      padding-left: 10px;
+    }
+
+    /* Estilos de Lista */
+    .tips-list {
+      margin-top: 10px;
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .tips-list li {
+      margin: 12px 0;
+      padding-left: 25px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .tips-list li::before {
+      content: '✅'; 
+      color: #27ae60;
+      font-weight: bold;
+      display: inline-block;
+      width: 1em;
+      position: absolute;
+      left: 0;
+    }
+    
+    .tutorial-list {
+      list-style-type: none;
+      counter-reset: step; 
+      padding-left: 0;
+    }
+
+    .tutorial-list li {
+      margin: 15px 0;
+      padding-left: 40px;
+      position: relative;
+      font-weight: 500;
+      background-color: #e6f7ff; 
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .tutorial-list li::before {
+      content: counter(step); 
+      counter-increment: step;
+      background-color: #1e88c5;
+      color: white;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      left: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9em;
+      font-weight: bold;
+    }
+
+    /* ---------------------------------- */
+    /* ESTILOS DE BANNER Y BOTONES */
+    /* ---------------------------------- */
+    .banner {
+      background: url('https://picsum.photos/1000/300?random=1') no-repeat center center; 
+      background-size: cover;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 2px 2px 8px #000;
+      font-size: 2.5em;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .cta-button {
+      background-color: #27ae60;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      font-size: 18px;
+      border-radius: 50px; 
+      margin-top: 25px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4); 
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: bold;
+      display: block; 
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-button:hover {
+      background-color: #1e8449;
+      transform: translateY(-3px); 
+      box-shadow: 0 8px 20px rgba(39, 174, 96, 0.6);
+    }
+    
+    .contact-button {
+      background-color: #e74c3c; 
+      box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+    }
+
+    .contact-button:hover {
+      background-color: #c0392b;
+      box-shadow: 0 8px 20px rgba(231, 76, 60, 0.6);
+    }
+
+    /* ---------------------------------- */
+    /* SECCIÓN DE IMÁGENES (Galería) */
+    /* ---------------------------------- */
+    .image-gallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        margin-top: 30px;
+    }
+
+    .image-item {
+        width: 100%; 
+        max-width: 300px; 
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        border-radius: 10px;
+        overflow: hidden;
+        transition: transform 0.3s;
+    }
+
+    .image-item:hover {
+        transform: scale(1.05);
+    }
+
+    .image-item img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .image-item p {
+        background-color: #fff;
+        padding: 10px;
+        text-align: center;
+        margin: 0;
+        font-size: 0.9em;
+        font-weight: 500;
+        color: #1e88c5;
+    }
+
+    /* ---------------------------------- */
+    /* ESTILOS DE FORMULARIO Y FOOTER */
+    /* ---------------------------------- */
+    form input, form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 16px;
+    }
+
+    footer {
+      background-color: #1e88c5;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    /* ---------------------------------- */
+    /* RESPONSIVE DESIGN */
+    /* ---------------------------------- */
+    @media (max-width: 768px) {
+      .banner {
+        font-size: 1.8em;
+        height: 250px;
+      }
+      .cta-button {
+        width: 100%;
+        font-size: 16px;
+      }
+      .image-gallery {
+          gap: 15px;
+      }
+      .image-item {
+          max-width: 90%;
+      }
+      nav {
+        gap: 10px;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <h1>Vive Limpio, Vive Sano</h1>
+    <p>Campaña de Higiene y Salud para tu Bienestar Integral</p>
+  </header>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#higiene">Higiene</a>
+    <a href="#manos">Lavado de Manos</a>
+    <a href="#salud">Salud Física</a>
+    <a href="#mental">Salud Mental</a>
+    <a href="#galeria">Galería</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <div class="banner" id="inicio">
+    <p>La Salud Comienza con un Hábito Consciente</p>
+  </div>
+
+  <section id="higiene">
+    <h2>Higiene Personal Esencial y Cuidado Ambiental</h2>
+    <p>La higiene no solo se trata de ti, sino también del entorno que te rodea. Al mantener tu espacio limpio, contribuyes a tu bienestar general y al de tu comunidad.</p>
+    
+    <h3>Cuidado Personal Avanzado</h3>
+    <ul class="tips-list">
+      <li>🧼 **Higiene de Manos:** Más allá del lavado, considera llevar siempre contigo gel antibacterial si no tienes acceso inmediato a agua y jabón.</li>
+      <li>🪥 **Higiene Bucal Completa:** Usa enjuague bucal para reducir bacterias y visita al odontólogo dos veces al año.</li>
+      <li>🚿 **Piel y Cabello:** Utiliza productos adecuados a tu tipo de piel y cabello para evitar irritaciones y problemas dermatológicos.</li>
+      <li>🦠 **Manejo de Enfermedades:** Si estás enfermo, cubre tu boca al toser o estornudar con el codo, y evita el contacto cercano con otras personas.</li>
+    </ul>
+
+    <h3>Higiene en el Hogar</h3>
+    <p>Un hogar limpio es fundamental para evitar la proliferación de plagas y gérmenes:</p>
+    <ul class="tips-list">
+        <li>🗑️ **Gestión de Residuos:** Desecha la basura diariamente y mantén los contenedores tapados.</li>
+        <li>🍽️ **Limpieza de Superficies:** Desinfecta regularmente las áreas de alto contacto (mesas, picaportes, interruptores) con una solución desinfectante.</li>
+        <li>🪟 **Ventilación:** Permite que el aire fresco circule en tu casa abriendo ventanas por un periodo corto todos los días.</li>
+    </ul>
+  </section>
+
+  <section id="manos">
+    <h2>Tutorial: Lavado de Manos - La Barrera Anti-Gérmenes</h2>
+    <p>El lavado de manos es tu superpoder. ¡Asegúrate de cubrir todas las áreas!</p>
+    <ul class="tutorial-list">
+        <li>**Moja tus manos** con agua corriente y aplica jabón.</li>
+        <li>**Frota las palmas** entre sí para hacer suficiente espuma.</li>
+        <li>**Frota el dorso** de una mano con la palma de la otra, entrelazando los dedos, y repite.</li>
+        <li>**Frota las palmas** con los dedos entrelazados.</li>
+        <li>**Frota el dorso de los dedos** de una mano contra la palma opuesta.</li>
+        <li>**Frota el pulgar** haciendo movimientos de rotación y repite con la otra mano.</li>
+        <li>**Frota la punta de los dedos** en la palma opuesta para limpiar bajo las uñas.</li>
+        <li>**Enjuaga** con agua limpia y **seca** con una toalla limpia o papel desechable.</li>
+    </ul>
+    <p>⏰ **¡20 segundos!** Canta dos veces la canción de "Cumpleaños Feliz" para medir el tiempo.</p>
+  </section>
+
+  <section id="salud">
+    <h2>Salud Física: Los Pilares del Bienestar</h2>
+    <p>Una buena higiene interna es tan importante como la externa. Tu cuerpo necesita combustible de calidad y movimiento constante.</p>
+    
+    <h3>Nutrición Inteligente</h3>
+    <ul class="tips-list">
+      <li>🍽️ **Dieta Balanceada:** Sigue el plato del buen comer, asegurando una porción de verduras, cereales integrales y proteínas en cada comida.</li>
+      <li>💧 **Hidratación:** Bebe agua simple de manera constante. Evita los refrescos y jugos azucarados que no aportan nutrientes.</li>
+      <li>🛑 **Moderación:** Limita el consumo de sal, grasas saturadas y alimentos ultraprocesados para proteger tu corazón.</li>
+    </ul>
+
+    <h3>Actividad y Descanso</h3>
+    <ul class="tips-list">
+        <li>🏃‍♂️ **Muévete:** Integra pausas activas durante el trabajo o estudio y busca realizar ejercicios que disfrutes.</li>
+        <li>🛌 **Higiene del Sueño:** Establece un horario regular para dormir y evita el uso de pantallas al menos una hora antes de acostarte.</li>
+        <li>☀️ **Sol:** Exponte al sol por 10-15 minutos diarios (en horas seguras) para obtener Vitamina D, esencial para huesos y ánimo.</li>
+    </ul>
+  </section>
+
+  <section id="mental">
+    <h2>Salud Mental: La Higiene de la Mente</h2>
+    <p>Estar sano implica cuidar tus pensamientos y emociones. La salud mental es la base de una vida plena.</p>
+    <ul class="tips-list">
+      <li>🧘 **Manejo del Estrés:** Dedica tiempo a actividades relajantes como la lectura, un hobby, o la meditación.</li>
+      <li>🗣️ **Conexión Social:** Mantén contacto con amigos y familiares. Un buen soporte social reduce la ansiedad.</li>
+      <li>🧠 **Descanso Digital:** Establece límites en el uso de redes sociales y noticias. Permite que tu mente se desconecte.</li>
+      <li>Seek **Busca Ayuda:** Si sientes tristeza persistente, ansiedad o dificultad para manejar tu día a día, no dudes en consultar a un profesional de la salud mental.</li>
+    </ul>
+  </section>
+  
+  <section id="galeria">
+    <h2>Galería de la Salud y la Higiene</h2>
+    <p>Imágenes que nos recuerdan la importancia de una vida limpia y activa.</p>
+    <div class="image-gallery">
+        <div class="image-item">
+            <img src="https://picsum.photos/300/200?random=2" alt="Manos con agua y jabón" loading="lazy">
+            <p>Lavarse las manos salva vidas</p>
+        </div>
+        <div class="image-item">
+            <img src="https://picsum.photos/300/200?random=3" alt="Persona haciendo ejercicio" loading="lazy">
+            <p>Mente sana en cuerpo sano</p>
+        </div>
+        <div class="image-item">
+            <img src="https://picsum.photos/300/200?random=4" alt="Frutas y verduras frescas" loading="lazy">
+            <p>Come sano, vive mejor</p>
+        </div>
+    </div>
+  </section>
+
+  <section id="participa">
+    <h2>Participa en nuestra Campaña</h2>
+    <p>¡Tu apoyo es importante! Ayúdanos a difundir el mensaje de **Vive Limpio, Vive Sano** en tu comunidad:</p>
+    <ul class="tips-list">
+      <li>📄 Descarga Materiales: Obtén folletos y carteles para compartir.</li>
+      <li>🎓 Únete a Eventos: Participa en nuestros talleres y charlas educativas.</li>
+      <li>🙋 Sé Voluntario: Dedica tu tiempo a causas de salud comunitaria.</li>
+    </ul>
+    <button class="cta-button">Descargar Material Informativo</button>
+  </section>
+
+  <section id="contacto">
+    <h2>Contáctanos y Colabora</h2>
+    <p>¿Tienes preguntas o quieres unirte a nuestro equipo? Estamos listos para escucharte:</p>
+    <form>
+      <input type="text" placeholder="Tu Nombre Completo" required />
+      <input type="email" placeholder="Tu Correo Electrónico" required />
+      <textarea placeholder="Escribe tu mensaje o propuesta de colaboración aquí" rows="6" required></textarea>
+      <button type="submit" class="cta-button contact-button">Enviar Mensaje Ahora</button>
+    </form>
+  </section>
+
+  <footer>
+    © 2025 Vive Limpio, Vive Sano — Todos los derechos reservados.
+  </footer>
+
+</body>
+  </html>
+                                                                                                      
